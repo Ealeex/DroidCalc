@@ -18,7 +18,7 @@
         <label>Base global credit multiplier (×)<input id="global-multiplier" type="number" min="0.01" step="any" value="8.2"></label>
       </div>
       <div class="board-totals"><span id="total"></span><strong id="combined-income"></strong></div>
-      <div class="header-actions"><a class="nav-button" href="catalog.html">Droid catalog</a><button id="toggle-chip-station" type="button" aria-pressed="false">Chip Station</button><button id="open-wishlist" type="button">Wishlist</button></div>
+      <div class="header-actions"><a class="nav-button" href="catalog.html">Droid catalog</a><button id="toggle-chip-station" type="button" aria-pressed="false">Chip Station</button><button id="open-wishlist" type="button">Wishlist</button><button id="open-roster-transfer" type="button">Export/Import</button></div>
     </div>
   </header>
   <main class="shell">
@@ -90,6 +90,19 @@
       <form method="dialog"><button>Close</button></form>
     </div>
     <div id="wishlist-items"></div>
+  </dialog>
+  <dialog id="roster-transfer" aria-labelledby="roster-transfer-title">
+    <form id="roster-transfer-form">
+      <h2 id="roster-transfer-title">Export/Import</h2>
+      <p id="roster-transfer-help">Copy your roster code, or paste a code and select Save to replace your roster.</p>
+      <label for="roster-code">Roster code</label>
+      <textarea id="roster-code" rows="6" spellcheck="false" aria-describedby="roster-transfer-help" required></textarea>
+      <p id="roster-transfer-error" role="alert"></p>
+      <footer>
+        <button type="button" id="cancel-roster-transfer">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </footer>
+    </form>
   </dialog>
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="form">

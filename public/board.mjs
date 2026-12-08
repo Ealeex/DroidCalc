@@ -1,3 +1,4 @@
+import { encodeRoster, decodeRoster } from './roster-transfer.mjs';
 import { createBoardView } from './board-view.mjs';
 import { createRebirthView } from './rebirth-view.mjs';
 import { createDroidEditor } from './droid-editor.mjs';
@@ -211,6 +212,37 @@ const render = createBoardView({
   roster, boardElement, status, total, chipStationToggle, renderRebirth, updateSettings,
   getSettings: () => settings,
   getSelected: () => selected,
+});
+
+const transferDialog = document.querySelector('#roster-transfer');
+const rosterCode = document.querySelector('#roster-code');
+const transferError = document.querySelector('#roster-transfer-error');
+
+document.querySelector('#open-roster-transfer').addEventListener('click', () => {
+  cancelCardClick();
+  rosterCode.value = encodeRoster(roster.placements);
+  transferError.textContent = '';
+  transferDialog.showModal();
+  rosterCode.select();
+});
+document.querySelector('#cancel-roster-transfer').addEventListener('click', () => transferDialog.close());
+document.querySelector('#roster-transfer-form').addEventListener('submit', event => {
+  event.preventDefault();
+  let imported;
+  try {
+    imported = decodeRoster(rosterCode.value);
+  } catch {
+    transferError.textContent = 'Enter a valid DroidCalc roster code.';
+    return;
+  }
+  if (!roster.replaceRoster(imported)) {
+    transferError.textContent = 'The imported roster could not be saved.';
+    return;
+  }
+  selected = undefined;
+  transferDialog.close();
+  render();
+  status.textContent = 'Roster imported.';
 });
 
 function move(from, to) {

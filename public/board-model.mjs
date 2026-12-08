@@ -2,12 +2,16 @@ import { findModel } from './catalog.mjs';
 import { Droid } from './droid.mjs';
 import { configureSlots, moveError, fusionOutput } from './rules.mjs';
 
+function hydratePlacements(records) {
+  return Object.fromEntries(Object.entries(records)
+    .filter(([, record]) => record && typeof record === 'object')
+    .map(([key, record]) => [key, new Droid(record, record.id ?? 'legacy:' + key)]));
+}
+
 export class Board {
   constructor(records, persist) {
     this.persist = persist;
-    this.placements = Object.freeze(Object.fromEntries(Object.entries(records).filter(([, record]) => record && typeof record === 'object').map(
-      ([key, record]) => [key, new Droid(record, record.id ?? 'legacy:' + key)]
-    )));
+    this.placements = Object.freeze(hydratePlacements(records));
     this.slots = new Map();
     this.configure();
   }
@@ -73,6 +77,10 @@ export class Board {
     const next = { ...this.placements };
     delete next[key];
     return this.commit(next);
+  }
+
+  replaceRoster(records) {
+    return this.commit(hydratePlacements(records));
   }
 
   clear() {

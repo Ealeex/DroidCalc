@@ -388,3 +388,19 @@ body { isolation: isolate; }
 }
 .variant-chip:has(:checked) { border-color: var(--variant-edge, #c7c9d0); color: #fff; }
 .variant-chip:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+
+#roster-transfer label { margin-top: 12px; }
+#roster-code {
+  width: 100%;
+  display: block;
+  margin-top: 4px;
+  padding: 8px;
+  resize: vertical;
+  border: 1px solid #555761;
+  border-radius: 7px;
+  background: #121317;
+  color: inherit;
+  font: .875rem/1.45 ui-monospace, monospace;
+}
+#roster-transfer-error { color: #ff9da1; margin-top: 6px; }
+#roster-transfer-error:empty { display: none; }
