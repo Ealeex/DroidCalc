@@ -1,29 +1,11 @@
 import { rebirthPaths } from './rebirth-data.mjs';
 import { variants } from './catalog.mjs';
-import { slots } from './rules.mjs';
 
 const eligibleGroups = new Set(['worker', 'astromech', 'battle', 'lounge', 'companion', 'blueprint', 'fusion', 'crafting', 'chip-station']);
 const needsCrafting = group => group === 'blueprint' || group === 'crafting';
 const nameKey = name => name.toLowerCase().replace(/\s*\([^)]*\)/g, '').replace(/[^a-z0-9]/g, '').replace(/^plink$/, 'plnk');
 
-// Costs per step from Default through Kyber: https://srbcontrol.com/upgrade-chip-costs
-const upgradeChipCosts = {
-  Common: [10, 25, 40, 80, 120, 180, 240],
-  Rare: [30, 60, 100, 250, 400, 750, 1000],
-  Epic: [120, 180, 240, 2000, 5000, 8000, 12000],
-  Legendary: [400, 1200, 2500, 6000, 16000, 24000, 30000],
-  Mythic: [4000, 8000, 14000, 30000, 60000, 90000, 110000],
-};
-
-export function upgradeChipsRequired(droid, target) {
-  const costs = upgradeChipCosts[droid.rarity];
-  const start = variants.indexOf(droid.type);
-  const end = variants.indexOf(target);
-  if (!costs || start < 0 || end <= start || end > costs.length) return null;
-  return costs.slice(start, end).reduce((total, cost) => total + cost, 0);
-}
-
-export function matchRequirement(board, name, minimum, targetLevel) {
+export function matchRequirement(board, name, minimum, targetLevel, slots) {
   const required = variants.indexOf(minimum);
   let best;
   let upgrade;
@@ -81,7 +63,7 @@ function qualifiesForUpcomingRebirth(droid, path, current) {
   );
 }
 
-export function rebirthBannerSlots(board, path, current) {
+export function rebirthBannerSlots(board, path, current, slots) {
   const bestByModel = new Map();
   // Slot iteration follows board order, so equal candidates keep the leftmost slot.
   for (const [id, slot] of slots) {
@@ -99,7 +81,7 @@ export function rebirthBannerSlots(board, path, current) {
   return new Set([...bestByModel.values()].map(({ id }) => id));
 }
 
-export function rebirthUpgradeTargets(board, path, current) {
+export function rebirthUpgradeTargets(board, path, current, slots) {
   const targets = new Map();
   const planned = new Set();
   for (const [offset, [, , requirements]] of upcomingRebirths(path, current).entries()) {
@@ -107,7 +89,7 @@ export function rebirthUpgradeTargets(board, path, current) {
     for (const [name, minimum] of requirements) {
       const key = nameKey(name);
       if (planned.has(key)) continue;
-      const { matched, needsColorCheck, upgradeSlot } = matchRequirement(board, name, minimum, level);
+      const { matched, needsColorCheck, upgradeSlot } = matchRequirement(board, name, minimum, level, slots);
       if (matched || needsColorCheck || !upgradeSlot) continue;
       targets.set(upgradeSlot, { level, variant: minimum });
       planned.add(key);
@@ -117,13 +99,13 @@ export function rebirthUpgradeTargets(board, path, current) {
 }
 
 
-export function rebirthWishlist(board, path, current) {
+export function rebirthWishlist(board, path, current, slots) {
   const wishlist = new Map();
   const owned = Object.values(board);
   for (const [offset, [, , requirements]] of upcomingRebirths(path, current).entries()) {
     const level = current + offset + 1;
     for (const [name, minimum] of requirements) {
-      const { matched, needsColorCheck } = matchRequirement(board, name, minimum, level);
+      const { matched, needsColorCheck } = matchRequirement(board, name, minimum, level, slots);
       if (matched || owned.some(droid => {
         if (nameKey(droid.name) !== nameKey(name)) return false;
         const rank = variants.indexOf(droid.type);

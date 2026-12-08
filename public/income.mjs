@@ -1,3 +1,5 @@
+import { rarities } from './catalog.mjs';
+
 const scales = { k: 1e3, m: 1e6, b: 1e9, t: 1e12 };
 
 export function creditsPerSecond(income) {
@@ -105,6 +107,9 @@ export function replacementIncomeGain(entries, target, candidate, protocolId, gl
   const original = entries.get(target);
   if (target === protocolId || !eligibleForReplacement(original) || !eligibleForReplacement(candidate)) return 0;
   if (candidate.job !== job) return 0;
+  const candidateRarity = rarities.indexOf(candidate.rarity);
+  const originalRarity = rarities.indexOf(original.rarity);
+  if (candidateRarity < 0 || originalRarity < 0 || candidateRarity < originalRarity) return 0;
 
   const total = (lineup, base) => {
     const protocol = lineup.get(protocolId);

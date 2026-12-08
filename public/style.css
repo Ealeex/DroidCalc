@@ -177,7 +177,18 @@ footer { justify-content: flex-end; margin-top: 14px; }
 .catalog-preview dt { color: #babcc6; }
 .catalog-preview dd { margin: 0; overflow-wrap: anywhere; }
 
-.rebirth-panel { margin: var(--board-gap) 0 0; --accent: #8ce4a4; }
+.board-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--board-gap);
+  margin-top: var(--board-gap);
+}
+.rebirth-panel { --accent: #8ce4a4; }
+.sell-panel { --accent: #ff8c92; border-style: dashed; min-height: 96px; }
+.sell-panel.target { border-color: var(--accent); background: #47232a; }
+@media (max-width: 800px) {
+  .board-footer { grid-template-columns: 1fr; }
+}
 .rebirth-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
 .rebirth-header p { font-size: .875rem; }
 .rebirth-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }

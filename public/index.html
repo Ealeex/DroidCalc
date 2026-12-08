@@ -23,27 +23,33 @@
   </header>
   <main class="shell">
     <div id="board"></div>
-    <section class="rebirth-panel" aria-labelledby="rebirth-title">
-      <div class="rebirth-header">
-        <div>
-          <div class="rebirth-heading">
-            <h2 id="rebirth-title">Upcoming rebirths</h2>
-            <nav id="rebirth-pages" aria-label="Upcoming rebirths">
-              <button id="rebirth-prev" type="button" aria-label="Previous rebirth">‹</button>
-              <span id="rebirth-page" aria-live="polite"></span>
-              <button id="rebirth-next" type="button" aria-label="Next rebirth">›</button>
-            </nav>
+    <div class="board-footer">
+      <section class="rebirth-panel" aria-labelledby="rebirth-title">
+        <div class="rebirth-header">
+          <div>
+            <div class="rebirth-heading">
+              <h2 id="rebirth-title">Upcoming rebirths</h2>
+              <nav id="rebirth-pages" aria-label="Upcoming rebirths">
+                <button id="rebirth-prev" type="button" aria-label="Previous rebirth">‹</button>
+                <span id="rebirth-page" aria-live="polite"></span>
+                <button id="rebirth-next" type="button" aria-label="Next rebirth">›</button>
+              </nav>
+            </div>
+            <p id="rebirth-unlock"></p>
           </div>
-          <p id="rebirth-unlock"></p>
+          <div class="rebirth-controls">
+            <label>Current rebirth<input id="rebirth-level" type="number" min="0" max="50" step="1" required></label>
+            <label>Rebirth path<select id="rebirth-path"></select></label>
+            <button id="open-super-rebirth" type="button">Super Rebirth</button>
+          </div>
         </div>
-        <div class="rebirth-controls">
-          <label>Current rebirth<input id="rebirth-level" type="number" min="0" max="50" step="1" required></label>
-          <label>Rebirth path<select id="rebirth-path"></select></label>
-          <button id="open-super-rebirth" type="button">Super Rebirth</button>
-        </div>
-      </div>
-      <div class="rebirth-requirements" id="rebirth-requirements"></div>
-    </section>
+        <div class="rebirth-requirements" id="rebirth-requirements"></div>
+      </section>
+      <section class="sell-panel" id="sell-panel" aria-labelledby="sell-title">
+        <h2 id="sell-title">Sell</h2>
+        <p>Drop a card anywhere here to remove it immediately.</p>
+      </section>
+    </div>
     <p id="status" role="status"></p>
   </main>
   <dialog id="super-rebirth-dialog" aria-labelledby="super-rebirth-title">
