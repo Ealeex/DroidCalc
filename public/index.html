@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DroidCalc</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="dialogs.mjs" type="module"></script>
+  <script src="board.mjs" type="module"></script>
+</head>
+<body>
+  <img id="site-background" alt="" referrerpolicy="no-referrer" hidden>
+  <header class="top roster-header">
+    <div class="shell bar">
+      <button id="open-settings" type="button">Settings</button>
+      <div><h1>DroidCalc</h1><p>Droid roster</p></div>
+      <div class="income-settings">
+        <label>Base global credit multiplier (×)<input id="global-multiplier" type="number" min="0.01" step="any" value="8.2"></label>
+      </div>
+      <div class="board-totals"><span id="total"></span><strong id="combined-income"></strong></div>
+      <div class="header-actions"><a class="nav-button" href="catalog.html">Droid catalog</a><button id="toggle-chip-station" type="button" aria-pressed="false">Chip Station</button><button id="open-wishlist" type="button">Wishlist</button></div>
+    </div>
+  </header>
+  <main class="shell">
+    <div id="board"></div>
+    <section class="rebirth-panel" aria-labelledby="rebirth-title">
+      <div class="rebirth-header">
+        <div>
+          <div class="rebirth-heading">
+            <h2 id="rebirth-title">Upcoming rebirths</h2>
+            <nav id="rebirth-pages" aria-label="Upcoming rebirths">
+              <button id="rebirth-prev" type="button" aria-label="Previous rebirth">‹</button>
+              <span id="rebirth-page" aria-live="polite"></span>
+              <button id="rebirth-next" type="button" aria-label="Next rebirth">›</button>
+            </nav>
+          </div>
+          <p id="rebirth-unlock"></p>
+        </div>
+        <div class="rebirth-controls">
+          <label>Current rebirth<input id="rebirth-level" type="number" min="0" max="50" step="1" required></label>
+          <label>Rebirth path<select id="rebirth-path"></select></label>
+          <button id="open-super-rebirth" type="button">Super Rebirth</button>
+        </div>
+      </div>
+      <div class="rebirth-requirements" id="rebirth-requirements"></div>
+    </section>
+    <p id="status" role="status"></p>
+  </main>
+  <dialog id="super-rebirth-dialog" aria-labelledby="super-rebirth-title">
+    <form id="super-rebirth-form">
+      <h2 id="super-rebirth-title">Super Rebirth</h2>
+      <p id="super-rebirth-summary"></p>
+      <p id="super-rebirth-error" role="alert"></p>
+      <footer>
+        <button id="cancel-super-rebirth" type="button" autofocus>Cancel</button>
+        <button class="danger">Clear board and advance</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="appearance-form">
+      <h2 id="settings-title">Settings</h2>
+      <div class="fields">
+        <label class="wide">Background image URL
+          <input name="image" type="url" placeholder="https://example.com/background.jpg" autocomplete="off">
+        </label>
+        <label class="wide"><span>Brightness <output id="brightness-value"></output></span>
+          <input name="brightness" type="range" min="0" max="200" step="1">
+        </label>
+        <label class="wide"><span>Panel transparency <output id="panel-transparency-value"></output></span>
+          <input name="panelTransparency" type="range" min="0" max="100" step="1">
+        </label>
+      </div>
+      <p id="appearance-error" role="alert"></p>
+      <footer><button id="cancel-settings" type="button">Cancel</button><button class="primary">Save settings</button></footer>
+    </form>
+  </dialog>
+  <dialog id="wishlist" aria-labelledby="wishlist-title">
+    <div class="wishlist-heading">
+      <div>
+        <h2 id="wishlist-title">Carousel wishlist</h2>
+        <p id="wishlist-range"></p>
+      </div>
+      <form method="dialog"><button>Close</button></form>
+    </div>
+    <div id="wishlist-items"></div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="form">
+      <h2 id="editor-title">Add blueprint</h2>
+      <p id="editor-description">New entries go into Blueprint Inventory.</p>
+      <div class="fields">
+        <div class="wide">
+          <label for="droid-model">Droid model</label>
+          <input id="droid-model" name="model" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="model-suggestions" required>
+          <div id="model-suggestions" role="listbox" aria-label="Droid models" popover="manual" hidden></div>
+        </div>
+        <fieldset class="wide variant-picker">
+          <legend>Variant</legend>
+          <div id="variant-chips"></div>
+        </fieldset>
+        <label class="wide" id="kyber-color-label" hidden>Kyber color<select name="kyberColor"></select></label>
+        <dl class="wide catalog-preview" id="catalog-preview"></dl>
+      </div>
+      <div id="delete-confirmation" hidden>
+        <p id="delete-message"></p>
+        <div class="delete-actions">
+          <button type="button" id="keep-droid">Keep</button>
+          <button type="button" id="confirm-delete" aria-describedby="delete-message">Delete permanently</button>
+        </div>
+      </div>
+      <p id="form-error" role="alert"></p>
+      <footer><button type="button" id="delete-droid" hidden>Delete</button><button type="button" id="cancel">Cancel</button><button id="save-droid" class="primary">Add blueprint</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>

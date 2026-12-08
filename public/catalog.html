@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Droid catalog · DroidCalc</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog-page.mjs" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell bar">
+      <h1>DroidCalc</h1>
+      <nav class="catalog-tabs" aria-label="Droid categories">
+        <button type="button" data-category="Worker" aria-pressed="true">Worker</button>
+        <button type="button" data-category="Battle" aria-pressed="false">Battle</button>
+        <button type="button" data-category="Astromech" aria-pressed="false">Astro</button>
+        <button type="button" data-category="Protocol" aria-pressed="false">Protocol</button>
+        <button type="button" data-category="Iconic" aria-pressed="false">Iconics</button>
+      </nav>
+      <a class="nav-button" href="./">Back to roster</a>
+    </div>
+  </header>
+  <main class="shell catalog-page">
+    <div class="catalog-heading">
+      <h2 id="catalog-title">Droid catalog</h2>
+      <div class="catalog-filters">
+        <label>Kyber color
+          <select id="catalog-kyber">
+            <option value="">Inactive</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p id="catalog-note">Select an income cell to compare it with the rest of the table. Each variant shows base income, blueprint value in credits, and companion effect. Iconic income is a percentage. Fusion blueprint values are reference values for droids earned through Fusion.</p>
+    <div class="catalog-scroll" tabindex="0" role="region" aria-labelledby="catalog-title" aria-describedby="catalog-note">
+      <table class="catalog-table">
+        <thead><tr><th scope="col">Droid</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="catalog-sources">Blueprint pricing sources <a href="https://droidex.nackz.dev/value-list/">Value List</a> · <a href="https://droidex.dubtrackr.win/droid-tycoon-droidex/">Droidex</a></p>
+  </main>
+</body>
+</html>
